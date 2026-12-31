@@ -1,54 +1,54 @@
 window.WHEEL_ELEMENTS = [
   {
+    label: "CVE-2026-160619",
+    description: "PaperCut patched seven flaws in NG/MF (26.0.8 / 25.0.15) after attackers chained up to four as zero-days for unauthenticated RCE on internet-facing print servers. Lead flaw is Java deserialization (CVSS 9.2); CVE-2026-160620 is a Unicode-handling privilege escalation. Patch immediately; 24.x has no fix path except 26.0.8.",
+    reference: "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+  },
+  {
     label: "Halo2Shell",
-    description: "Unauthenticated RCE chain (CVE-2026-160777) in HaloPSA, actively exploited within a day of a public PoC on Dec 27. Attackers gain SYSTEM-level shell access and can reset admin passwords. Hosted instances are patched; self-hosted operators must apply the fix and check IoCs.",
-    reference: "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/"
+    description: "Unauthenticated RCE chain (CVE-2026-160777) in HaloPSA, actively exploited within a day of the public PoC on Dec 27; attackers gain SYSTEM access and reach MSP client credentials. Halo patched hosted instances; self-hosted servers remain targets and Halo urged taking them offline until patched.",
+    reference: "https://www.huntress.com/blog/halo2shell-halopsa"
   },
   {
-    label: "CVE-2026-152654",
-    description: "Authentication bypass (CVSS 9.8) in SonicWall SMA 1000 management interface, added to CISA KEV on Dec 28. Unauthenticated attackers with interface access can read configuration, change security settings and take over the OS if SSH is reachable. Patches available.",
-    reference: "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
-  },
-  {
-    label: "CVE-2026-139968",
-    description: "Unauthenticated Perl code injection (CVSS 9.3) in Six Apart Movable Type, added to CISA KEV on Dec 28. Six Apart confirmed active exploitation; JPCERT/CC reported in-the-wild attacks on Dec 24. Patch and block access to mt-wizard.cgi.",
-    reference: "https://securityaffairs.com/206828/security/u-s-cisa-adds-sonicwall-sma1000-six-apart-movable-type-and-rocket-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
-  },
-  {
-    label: "CVE-2026-155261",
-    description: "Missing authentication in Rocket Terminal Emulator Web Edition allows unauthenticated attackers to abuse the app as a proxy for arbitrary WebSocket/TCP connections. CISA added it to KEV on Dec 28 after reported exploitation. Fix in RTE Web 10.3.1.5.",
-    reference: "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+    label: "CVE-2026-145693",
+    description: "Critical XSS (CVSS 9.3) in Outlook on the web for on-premises Exchange Server SE, exploited in the wild since early December; a crafted email run in OWA lets attackers act as the victim. No permanent patch yet; Microsoft's emergency mitigation applies automatically to up-to-date Exchange SE, verify it is enabled.",
+    reference: "https://www.infosecurity-magazine.com/news/microsoft-exchange-server/"
   },
   {
     label: "CVE-2026-161211",
-    description: "Command injection in Nu.Validator checker web service: unauthenticated attackers can supply a malicious schema for arbitrary command execution. CISA added it to KEV on Dec 29 with a federal patch deadline of Jan 1, 2027.",
-    reference: "https://www.ipcrime.com/2026/12/29/cisa-kev-2026-12-29-4-exploited-vulnerabilities/"
+    description: "Command injection (CVSS 9.8) in the Nu HTML Checker web service, used in the W3C breach of Dec 19-20 that exposed credentials, databases, emails and source code. CISA added it to KEV on Dec 29; anyone self-hosting the checker must update.",
+    reference: "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
   },
   {
-    label: "GLPI GenericObject",
-    description: "PHP code injection via locale files in the GLPI GenericObject plugin, observed chained with an authorization weakness for unauthenticated RCE. Added to CISA KEV on Dec 29; federal deadline Jan 1, 2027.",
-    reference: "https://www.ipcrime.com/2026/12/29/cisa-kev-2026-12-29-4-exploited-vulnerabilities/"
+    label: "Google Gemini 4 Breach",
+    description: "Google disclosed that an intruder used an employee-credential vulnerability to steal code of Gemini 4 Hydrogen and Gemini 4 Carbon from a testing platform on Dec 24-25. Both models are publicly available; no access to unreleased models seen. Investigation with law enforcement ongoing.",
+    reference: "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938"
+  },
+  {
+    label: "Ivanti ITSM ARTEX",
+    description: "Ivanti took all cloud ITSM environments offline Dec 21 after an automated AI-tooling attack (including ARTEX) abused legitimate functionality and reached a database of customer-shared credentials; a core infrastructure rebuild is under way. Ivanti says no zero-day was used; customers should rotate shared secrets.",
+    reference: "https://www.techradar.com/pro/security/ivanti-forced-to-take-down-itsm-cloud-environments-after-microsoft-flags-attackers-using-artex-hacks"
+  },
+  {
+    label: "CVE-2026-152654",
+    description: "Authentication bypass (CVSS 9.8) in SonicWall SMA 1000 management, added to CISA KEV on Dec 28. Unauthenticated attackers with interface access can read configuration, change settings and take over the OS if SSH is reachable. Patches available; restrict management exposure.",
+    reference: "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
+  },
+  {
+    label: "CVE-2026-139968",
+    description: "Unauthenticated Perl code injection (CVSS 9.3) in Six Apart Movable Type, added to CISA KEV on Dec 28 after confirmed in-the-wild attacks. Patch and block access to mt-wizard.cgi.",
+    reference: "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
   },
   {
     label: "CVE-2026-149358",
-    description: "Weak, predictable credentials for a built-in privileged account in CAREL boss supervisors expose refrigeration and HVAC management interfaces to administrative takeover. Added to CISA KEV on Dec 29 amid confirmed exploitation; OT-relevant exposure.",
-    reference: "https://www.ipcrime.com/2026/12/29/cisa-kev-2026-12-29-4-exploited-vulnerabilities/"
+    description: "Weak built-in privileged credentials in CAREL boss supervisors expose refrigeration and HVAC management to takeover; vendor confirmed zero-day exploitation first seen in November. Added to CISA KEV on Dec 29; OT-heavy exposure, rotate credentials and restrict access.",
+    reference: "https://tldrdailynews.com/news/cybersecurity/cybersecurity/cisa-adds-four-exploited-flaws-to-kev-catalog-after-w3c-breach-tkt0puadp6"
   },
   {
-    label: "PaperCut Zero-Days",
-    description: "PaperCut patched seven flaws in NG/MF (26.0.8, 25.0.15) after attackers chained up to four as zero-days for RCE on internet-facing servers. PaperCut and Anthropic describe AI-assisted development of complex multi-step attacks. Update immediately.",
-    reference: "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
-  },
-  {
-    label: "Trellix HX Zero-Day",
-    description: "Three critical Trellix HX flaws (CVE-2026-13403 SSRF/RCE, CVE-2026-107105 and CVE-2026-107101 auth bypass); Trellix confirmed zero-day exploitation on Dec 5 via unauthenticated remote takeover of internet-facing appliances. Patches shipped Dec 7-12; ENISA lists all three as exploited.",
-    reference: "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
-  },
-  {
-    label: "Citrix Endpoint Mgmt",
-    description: "Citrix confirmed data theft from its Endpoint Management cloud service and urged all customers of the service to rotate credentials. Scope and actor attribution remain unconfirmed; disclosed Dec 29.",
-    reference: "https://www.ipcrime.com/2026/12/29/cisa-kev-2026-12-29-4-exploited-vulnerabilities/"
+    label: "iPhone Stealer Campaign",
+    description: "ReconX and iVerify report a widespread iPhone malware campaign using DarkSword/Coruna exploit kits and hiding C2 exfiltration inside brand logo images; thousands of devices in 90+ countries affected by December. Attribution unconfirmed (moderate confidence). Avoid suspicious sites; patch iOS.",
+    reference: "https://appleinsider.com/articles/26/12/30/iphone-malware-hides-data-in-company-logo-images"
   }
 ];
 
-window.WHEEL_TARGET = "Halo2Shell";
+window.WHEEL_TARGET = "CVE-2026-160619";
