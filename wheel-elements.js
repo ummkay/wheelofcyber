@@ -1,54 +1,54 @@
 window.WHEEL_ELEMENTS = [
   {
-    label: "CVE-2026-160619",
-    description: "PaperCut patched seven flaws in NG/MF (26.0.8 / 25.0.15) after attackers chained up to four as zero-days for unauthenticated RCE on internet-facing print servers. Lead flaw is Java deserialization (CVSS 9.2); CVE-2026-160620 is a Unicode-handling privilege escalation. Patch immediately; 24.x has no fix path except 26.0.8.",
-    reference: "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
-  },
-  {
     label: "Halo2Shell",
-    description: "Unauthenticated RCE chain (CVE-2026-160777) in HaloPSA, actively exploited within a day of the public PoC on Dec 27; attackers gain SYSTEM access and reach MSP client credentials. Halo patched hosted instances; self-hosted servers remain targets and Halo urged taking them offline until patched.",
+    description: "Unauthenticated RCE chain (CVE-2026-160777) in self-hosted HaloPSA, exploited within a day of a public PoC on Dec 27; attackers reach SYSTEM and can steal MSP client credentials. Hosted instances are patched; Halo urged self-hosted users to take servers offline until patched.",
     reference: "https://www.huntress.com/blog/halo2shell-halopsa"
   },
   {
-    label: "CVE-2026-145693",
-    description: "Critical XSS (CVSS 9.3) in Outlook on the web for on-premises Exchange Server SE, exploited in the wild since early December; a crafted email run in OWA lets attackers act as the victim. No permanent patch yet; Microsoft's emergency mitigation applies automatically to up-to-date Exchange SE, verify it is enabled.",
-    reference: "https://www.infosecurity-magazine.com/news/microsoft-exchange-server/"
+    label: "PaperCut Zero-Days",
+    description: "PaperCut patched seven flaws in NG/MF (26.0.8 / 25.0.15) after attackers chained up to four as zero-days for RCE on internet-facing print servers; lead flaw CVE-2026-160619 (CVSS 9.2). CISA added the exploited flaws to the KEV catalog on Dec 30.",
+    reference: "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
   },
   {
-    label: "CVE-2026-161211",
-    description: "Command injection (CVSS 9.8) in the Nu HTML Checker web service, used in the W3C breach of Dec 19-20 that exposed credentials, databases, emails and source code. CISA added it to KEV on Dec 29; anyone self-hosting the checker must update.",
-    reference: "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    label: "GHSA-cj62-77f8-5j8p",
+    description: "Livewire 4.3.2 to 4.4.13 allowed unauthenticated RCE in Laravel apps exposing a WithPagination component; crafted type metadata led to arbitrary PHP execution. Fixed in 4.4.14; no exploitation confirmed at disclosure.",
+    reference: "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"
   },
   {
-    label: "Google Gemini 4 Breach",
-    description: "Google disclosed that an intruder used an employee-credential vulnerability to steal code of Gemini 4 Hydrogen and Gemini 4 Carbon from a testing platform on Dec 24-25. Both models are publicly available; no access to unreleased models seen. Investigation with law enforcement ongoing.",
-    reference: "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938"
+    label: "CVE-2026-149118",
+    description: "Critical unauthenticated RCE in Apache ActiveMQ Classic (5.14.0-5.19.12, 6.0.0-6.4.0) via the WebSocket connector, which many deployments enable. Fixed in 5.19.13 and 6.4.1; public PoC exists since late December, exploitation not yet confirmed.",
+    reference: "https://www.redtigersecurity.com/advisory/apache-activemq-websocket-rce-cve-2026-149118"
   },
   {
-    label: "Ivanti ITSM ARTEX",
-    description: "Ivanti took all cloud ITSM environments offline Dec 21 after an automated AI-tooling attack (including ARTEX) abused legitimate functionality and reached a database of customer-shared credentials; a core infrastructure rebuild is under way. Ivanti says no zero-day was used; customers should rotate shared secrets.",
-    reference: "https://www.techradar.com/pro/security/ivanti-forced-to-take-down-itsm-cloud-environments-after-microsoft-flags-attackers-using-artex-hacks"
-  },
-  {
-    label: "CVE-2026-152654",
-    description: "Authentication bypass (CVSS 9.8) in SonicWall SMA 1000 management, added to CISA KEV on Dec 28. Unauthenticated attackers with interface access can read configuration, change settings and take over the OS if SSH is reachable. Patches available; restrict management exposure.",
+    label: "KEV Trellix/vCenter",
+    description: "CISA added eight actively exploited flaws to the KEV catalog on Dec 30, hitting Trellix HX Console, PaperCut NG/MF and VMware vCenter, with patch deadlines starting Jan 2. Federal agencies must remediate per BOD 22-01 timelines.",
     reference: "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
   },
   {
-    label: "CVE-2026-139968",
-    description: "Unauthenticated Perl code injection (CVSS 9.3) in Six Apart Movable Type, added to CISA KEV on Dec 28 after confirmed in-the-wild attacks. Patch and block access to mt-wizard.cgi.",
-    reference: "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    label: "CVE-2026-152654",
+    description: "Authentication bypass (CVSS 9.8) in SonicWall SMA 1000 appliances, actively exploited; an attacker reaching the management REST API can read configuration and change settings without logging in. Added to CISA KEV on Dec 29 with a January deadline.",
+    reference: "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
   },
   {
-    label: "CVE-2026-149358",
-    description: "Weak built-in privileged credentials in CAREL boss supervisors expose refrigeration and HVAC management to takeover; vendor confirmed zero-day exploitation first seen in November. Added to CISA KEV on Dec 29; OT-heavy exposure, rotate credentials and restrict access.",
-    reference: "https://tldrdailynews.com/news/cybersecurity/cybersecurity/cisa-adds-four-exploited-flaws-to-kev-catalog-after-w3c-breach-tkt0puadp6"
+    label: "Nu Checker Breach",
+    description: "An unknown actor exploited a critical RCE in the W3C Nu Html Checker (GHSA-h42g-x9f9-rgvr) on Dec 19-20 to breach W3C infrastructure; CISA added the flaw plus GLPI and CAREL bugs to KEV on Dec 29.",
+    reference: "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
   },
   {
-    label: "iPhone Stealer Campaign",
-    description: "ReconX and iVerify report a widespread iPhone malware campaign using DarkSword/Coruna exploit kits and hiding C2 exfiltration inside brand logo images; thousands of devices in 90+ countries affected by December. Attribution unconfirmed (moderate confidence). Avoid suspicious sites; patch iOS.",
-    reference: "https://appleinsider.com/articles/26/12/30/iphone-malware-hides-data-in-company-logo-images"
+    label: "Google Gemini Theft",
+    description: "Google disclosed that an attacker used a flaw tied to an employee credential to access a cloud testing environment on Dec 24-25 and copied code for the Gemini 4 Hydrogen and Carbon models. No signs of model tampering or customer-data access; law enforcement is investigating.",
+    reference: "https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938"
+  },
+  {
+    label: "CVE-2026-81735",
+    description: "Critical RCE in ByteDance's AI agent framework, fixed July 1, was added to CISA KEV on Dec 26 after VulnCheck observed active exploitation. Outdated, unpatched deployments remain targets.",
+    reference: "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+  },
+  {
+    label: "CVE-2026-145717",
+    description: "F5 out-of-band patched a critical unauthenticated RCE (CVSS 9.8) in BIG-IP APM when a VDI profile is provisioned; F5 confirmed exploitation before the patch. Fixed version 10.160.5.1; CISA KEV deadline has passed, patching remains urgent.",
+    reference: "https://my.f5.com/manage/s/article/K000163963"
   }
 ];
 
-window.WHEEL_TARGET = "CVE-2026-160619";
+window.WHEEL_TARGET = "Halo2Shell";
